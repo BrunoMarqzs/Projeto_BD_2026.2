@@ -1,9 +1,4 @@
--- Views da agenda, do histórico e da ocupação mensal.
--- Executar após 01_banco.sql, em um banco de teste preparado.
--- O relatório considera disponibilidade de 24 horas por dia.
 
--- A função é chamada durante a criação e a atualização da materialized view.
--- O caminho explícito permite que ela encontre as tabelas no esquema public.
 ALTER FUNCTION public.taxa_ocupacao(INTEGER, DATE)
 SET search_path = pg_catalog, public;
 
@@ -32,8 +27,7 @@ FROM reserva AS r
 JOIN sala AS s ON r.sala_id = s.id
 JOIN usuario AS u ON r.usuario_id = u.id;
 
--- Mostra todas as salas para os meses cobertos pelas reservas ativas.
--- Sem reservas ativas, não há meses gerados e a view fica vazia.
+
 CREATE MATERIALIZED VIEW mv_ocupacao_mensal AS
 WITH meses AS (
     SELECT generate_series(
@@ -55,5 +49,4 @@ SELECT
 FROM sala AS s
 CROSS JOIN meses AS m;
 
--- Atualizar o relatório após alterações que precisem refletir nele:
--- REFRESH MATERIALIZED VIEW mv_ocupacao_mensal;
+
