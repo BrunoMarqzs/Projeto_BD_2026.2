@@ -21,8 +21,6 @@ app/
   reservas.py                 aplicação CLI (Python + psycopg, SQL escrito à mão)
 docs/
   DER.md                      DER conceitual e lógico, ON DELETE e 3FN
-  concorrencia.md             roteiro das duas sessões simultâneas e resultado
-  indices.md                  análise do EXPLAIN ANALYZE
 ```
 
 ## Como instalar
@@ -76,8 +74,8 @@ Menu: **1** agenda da sala no dia · **2** criar reserva · **3** cancelar reser
 | `v_agenda_dia`, `v_reservas_usuario` + materialized view | [02_views.sql](sql/02_views.sql) (`mv_ocupacao_mensal`) |
 | 5 consultas analíticas (JOIN, GROUP BY/HAVING, subconsulta, CTE, window) | [05_consultas_analiticas.sql](sql/05_consultas_analiticas.sql) |
 | ≥ 10 mil reservas com generate_series/random() | [03_dados_ficticios.sql](sql/03_dados_ficticios.sql) |
-| 2 índices + EXPLAIN ANALYZE antes/depois | [06_indices.sql](sql/06_indices.sql) e [docs/indices.md](docs/indices.md) |
-| Duas sessões simultâneas | [docs/concorrencia.md](docs/concorrencia.md) |
+| 2 índices + EXPLAIN ANALYZE antes/depois | [06_indices.sql](sql/06_indices.sql) |
+| Duas sessões simultâneas | Demonstração com duas conexões ao PostgreSQL |
 | Role `app_reservas` só com EXECUTE e SELECT nas views | [04_seguranca.sql](sql/04_seguranca.sql) |
 | Aplicação com as 4 funcionalidades, sem ORM | [app/reservas.py](app/reservas.py) |
 
