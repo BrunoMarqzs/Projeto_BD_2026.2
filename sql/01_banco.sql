@@ -263,7 +263,7 @@ $$;
 -- em que a sala esteve com reserva ATIVA.
 -- ---------------------------------------------------------------------
 CREATE FUNCTION taxa_ocupacao(p_sala_id INTEGER, p_mes DATE)
-RETURNS NUMERIC LANGUAGE plpgsql STABLE AS $$
+RETURNS NUMERIC LANGUAGE plpgsql STABLE SET search_path = public, pg_temp AS $$
 DECLARE
     v_inicio_mes TIMESTAMPTZ;
     v_fim_mes    TIMESTAMPTZ;

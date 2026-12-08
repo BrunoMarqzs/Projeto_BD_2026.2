@@ -18,11 +18,11 @@ PGDATABASE, PGUSER, PGPASSWORD). Padrões: localhost / reservas / app_reservas.
 import os
 import sys
 
-import psycopg
+import psycopg2
 
 
-def conectar() -> psycopg.Connection:
-    return psycopg.connect(
+def conectar() -> psycopg2.Connection:
+    return psycopg2.connect(
         host=os.getenv("PGHOST", "localhost"),
         port=os.getenv("PGPORT", "5432"),
         dbname=os.getenv("PGDATABASE", "reservas"),
@@ -33,7 +33,7 @@ def conectar() -> psycopg.Connection:
     )
 
 
-def imprimir_tabela(cur: psycopg.Cursor) -> None:
+def imprimir_tabela(cur: psycopg2.Cursor) -> None:
     """Imprime o resultado da última consulta como tabela de texto."""
     linhas = cur.fetchall()
     if not linhas:
@@ -52,7 +52,7 @@ def imprimir_tabela(cur: psycopg.Cursor) -> None:
 # --------------------------------------------------------------------------
 # As 4 funcionalidades exigidas
 # --------------------------------------------------------------------------
-def agenda_do_dia(conn: psycopg.Connection) -> None:
+def agenda_do_dia(conn: psycopg2.Connection) -> None:
     sala = input("ID da sala: ")
     dia = input("Dia (AAAA-MM-DD): ")
     with conn.cursor() as cur:
@@ -68,7 +68,7 @@ def agenda_do_dia(conn: psycopg.Connection) -> None:
         imprimir_tabela(cur)
 
 
-def criar_reserva(conn: psycopg.Connection) -> None:
+def criar_reserva(conn: psycopg2.Connection) -> None:
     usuario = input("ID do usuário: ")
     sala = input("ID da sala: ")
     dia = input("Dia (AAAA-MM-DD): ")
@@ -89,14 +89,14 @@ def criar_reserva(conn: psycopg.Connection) -> None:
         print(f"Reserva criada com sucesso. Número da reserva: {cur.fetchone()[0]}")
 
 
-def cancelar_reserva(conn: psycopg.Connection) -> None:
+def cancelar_reserva(conn: psycopg2.Connection) -> None:
     reserva = input("Número da reserva a cancelar: ")
     with conn.cursor() as cur:
         cur.execute("SELECT cancelar_reserva(%s::int)", (reserva,))
         print(f"Reserva {reserva} cancelada.")
 
 
-def relatorio_ocupacao(conn: psycopg.Connection) -> None:
+def relatorio_ocupacao(conn: psycopg2.Connection) -> None:
     mes = input("Mês (AAAA-MM): ")
     with conn.cursor() as cur:
         cur.execute("SELECT atualizar_ocupacao_mensal()")  # traz dados recentes
@@ -116,13 +116,13 @@ def relatorio_ocupacao(conn: psycopg.Connection) -> None:
 # --------------------------------------------------------------------------
 # Consultas auxiliares (ajudam a escolher IDs durante a demonstração)
 # --------------------------------------------------------------------------
-def listar_salas(conn: psycopg.Connection) -> None:
+def listar_salas(conn: psycopg2.Connection) -> None:
     with conn.cursor() as cur:
         cur.execute("SELECT sala_id, nome, tipo, capacidade, recursos FROM v_salas ORDER BY sala_id")
         imprimir_tabela(cur)
 
 
-def reservas_do_usuario(conn: psycopg.Connection) -> None:
+def reservas_do_usuario(conn: psycopg2.Connection) -> None:
     usuario = input("ID do usuário: ")
     with conn.cursor() as cur:
         cur.execute(
@@ -151,7 +151,7 @@ MENU = {
 def main() -> None:
     try:
         conn = conectar()
-    except psycopg.Error as e:
+    except psycopg2.Error as e:
         print(f"Não foi possível conectar ao banco: {e}")
         sys.exit(1)
 
@@ -169,7 +169,7 @@ def main() -> None:
                 continue
             try:
                 MENU[opcao][1](conn)
-            except psycopg.Error as e:
+            except psycopg2.Error as e:
                 # Só repassa a mensagem que o banco produziu.
                 msg = e.diag.message_primary or str(e)
                 print(f"\n[ERRO DO BANCO] {msg}")
