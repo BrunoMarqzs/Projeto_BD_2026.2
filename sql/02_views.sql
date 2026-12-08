@@ -49,4 +49,6 @@ SELECT
 FROM sala AS s
 CROSS JOIN meses AS m;
 
-
+CREATE VIEW public.v_usuarios AS
+SELECT id, nome
+FROM public.usuario;
