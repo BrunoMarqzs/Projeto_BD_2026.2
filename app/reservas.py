@@ -21,19 +21,20 @@ import sys
 import psycopg2
 
 
-def conectar() -> psycopg2.Connection:
-    return psycopg2.connect(
+def conectar():
+    conn = psycopg2.connect(
         host=os.getenv("PGHOST", "localhost"),
         port=os.getenv("PGPORT", "5432"),
         dbname=os.getenv("PGDATABASE", "reservas"),
         user=os.getenv("PGUSER", "app_reservas"),
         # A senha vem de PGPASSWORD ou do arquivo pgpass (nunca do código).
         options="-c TimeZone=America/Sao_Paulo",
-        autocommit=True,  # cada chamada de function é uma transação própria
     )
+    conn.autocommit = True
+    return conn
 
 
-def imprimir_tabela(cur: psycopg2.Cursor) -> None:
+def imprimir_tabela(cur) -> None:
     """Imprime o resultado da última consulta como tabela de texto."""
     linhas = cur.fetchall()
     if not linhas:
@@ -52,7 +53,7 @@ def imprimir_tabela(cur: psycopg2.Cursor) -> None:
 # --------------------------------------------------------------------------
 # As 4 funcionalidades exigidas
 # --------------------------------------------------------------------------
-def agenda_do_dia(conn: psycopg2.Connection) -> None:
+def agenda_do_dia(conn) -> None:
     sala = input("ID da sala: ")
     dia = input("Dia (AAAA-MM-DD): ")
     with conn.cursor() as cur:
@@ -68,7 +69,7 @@ def agenda_do_dia(conn: psycopg2.Connection) -> None:
         imprimir_tabela(cur)
 
 
-def criar_reserva(conn: psycopg2.Connection) -> None:
+def criar_reserva(conn) -> None:
     usuario = input("ID do usuário: ")
     sala = input("ID da sala: ")
     dia = input("Dia (AAAA-MM-DD): ")
@@ -89,14 +90,14 @@ def criar_reserva(conn: psycopg2.Connection) -> None:
         print(f"Reserva criada com sucesso. Número da reserva: {cur.fetchone()[0]}")
 
 
-def cancelar_reserva(conn: psycopg2.Connection) -> None:
+def cancelar_reserva(conn) -> None:
     reserva = input("Número da reserva a cancelar: ")
     with conn.cursor() as cur:
         cur.execute("SELECT cancelar_reserva(%s::int)", (reserva,))
         print(f"Reserva {reserva} cancelada.")
 
 
-def relatorio_ocupacao(conn: psycopg2.Connection) -> None:
+def relatorio_ocupacao(conn) -> None:
     mes = input("Mês (AAAA-MM): ")
     with conn.cursor() as cur:
         cur.execute("SELECT atualizar_ocupacao_mensal()")  # traz dados recentes
@@ -116,13 +117,13 @@ def relatorio_ocupacao(conn: psycopg2.Connection) -> None:
 # --------------------------------------------------------------------------
 # Consultas auxiliares (ajudam a escolher IDs durante a demonstração)
 # --------------------------------------------------------------------------
-def listar_salas(conn: psycopg2.Connection) -> None:
+def listar_salas(conn) -> None:
     with conn.cursor() as cur:
         cur.execute("SELECT sala_id, nome, tipo, capacidade, recursos FROM v_salas ORDER BY sala_id")
         imprimir_tabela(cur)
 
 
-def reservas_do_usuario(conn: psycopg2.Connection) -> None:
+def reservas_do_usuario(conn) -> None:
     usuario = input("ID do usuário: ")
     with conn.cursor() as cur:
         cur.execute(

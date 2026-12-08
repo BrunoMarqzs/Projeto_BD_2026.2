@@ -5,9 +5,8 @@
             "name": "Executar reservas",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}\\app\\main.py",
-            "console": "integratedTerminal",
-            "args": ["--porta", "5433"]
+            "program": "${workspaceFolder}\\app\\reservas.py",
+            "console": "integratedTerminal"
         }
     ]
 }
