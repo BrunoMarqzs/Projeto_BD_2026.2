@@ -1,3 +1,5 @@
+ALTER FUNCTION public.taxa_ocupacao(INTEGER, DATE)
+SET search_path = pg_catalog, public, pg_temp;
 
 CREATE VIEW v_agenda_dia AS
 SELECT
@@ -49,7 +51,7 @@ LEFT JOIN recurso      AS rc ON rc.id = sr.recurso_id
 GROUP BY s.id, s.nome, s.tipo, s.capacidade;
 
 CREATE VIEW v_usuarios AS
-SELECT id AS usuario_id, nome, matricula, tipo
+SELECT id AS usuario_id, nome, matricula, tipo, id
 FROM usuario;
 
 
@@ -85,6 +87,13 @@ FROM sala AS s
 CROSS JOIN meses AS m
 LEFT JOIN reservas_mes AS rm ON rm.sala_id = s.id AND rm.mes = m.mes;
 
-CREATE VIEW public.v_usuarios AS
-SELECT id, nome
-FROM public.usuario;
+CREATE FUNCTION public.atualizar_ocupacao_mensal()
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public, pg_temp
+AS $$
+BEGIN
+    REFRESH MATERIALIZED VIEW public.mv_ocupacao_mensal;
+END;
+$$;
