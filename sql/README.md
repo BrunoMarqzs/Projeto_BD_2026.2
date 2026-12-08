@@ -1,17 +1,20 @@
-# Sistema de Reserva de Salas e Laboratórios
+# Scripts SQL
 
-Projeto acadêmico em desenvolvimento. O PostgreSQL concentra as regras de reserva, auditoria e integridade; uma aplicação simples será adicionada posteriormente.
+Execute em um banco **novo**, como `postgres` (ou dono do banco):
 
-## Situação atual
+```bash
+psql -U postgres -d reservas -f sql/00_instalar.sql   # 01 → 02 → 03 → 04 → 06
+```
 
-O arquivo `sql/01_banco.sql` reúne uma reconstrução inicial dos comandos discutidos durante o desenvolvimento. O arquivo `sql/02_views.sql` registra as views e o ajuste da função de ocupação. Antes de usá-los para recriar o banco ou publicar uma versão como definitiva, compare-os com a estrutura efetivamente criada no PostgreSQL do notebook e execute-os, nessa ordem, em um banco novo de teste. Não execute os scripts inteiros sobre o banco que já contém o projeto.
+| Arquivo | Conteúdo |
+|---|---|
+| `00_instalar.sql` | Executa os demais na ordem correta |
+| `01_banco.sql` | Tipos (ENUM/DOMAIN), tabelas, constraints, triggers, functions |
+| `02_views.sql` | `v_agenda_dia`, `v_reservas_usuario`, `v_salas`, `v_usuarios`, `mv_ocupacao_mensal` |
+| `03_dados_ficticios.sql` | Carga de demonstração (≥ 10 mil reservas, `generate_series` + `random()`) |
+| `04_seguranca.sql` | Roles `app_reservas` e `reserva_executor` e permissões |
+| `05_consultas_analiticas.sql` | 5 consultas analíticas (rodar à parte) |
+| `06_indices.sql` | Índices com `EXPLAIN ANALYZE` antes/depois |
+| `07_testes.sql` | Testes das regras e permissões (rodar à parte; desfaz tudo no final) |
 
-## Conteúdo planejado
-
-- `sql/`: estrutura, regras, consultas e dados de demonstração.
-- `app/`: aplicação que acessará o banco.
-- `docs/`: diagramas, instruções e evidências dos testes.
-
-As duas views e a materialized view foram criadas no banco de desenvolvimento; ainda é necessário verificar os scripts em uma instalação limpa. Faltam carga de dados, consultas analíticas, índices, permissões, aplicação, DER e testes exigidos no enunciado. O cálculo de ocupação assume disponibilidade de 24 horas por dia no fuso de São Paulo; confirmar essa decisão para a demonstração.
-
-Não inclua senhas ou credenciais nos arquivos do repositório.
+Mais detalhes no [README principal](../README.md).
