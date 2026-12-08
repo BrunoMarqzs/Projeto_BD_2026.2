@@ -29,15 +29,15 @@ Requer PostgreSQL 14+ (testado no 16). Use um banco **novo**: os scripts não
 foram feitos para rodar sobre um banco que já tenha as tabelas.
 
 ```bash
-createdb -U postgres reservas
-psql -U postgres -d reservas -f sql/00_instalar.sql
+createdb -U postgres reserva_salas
+psql -U postgres -d reserva_salas -f sql/00_instalar.sql
 ```
 
 Depois, no psql, defina a senha da role da aplicação (não fica salva no repositório):
 
 ```
-psql -U postgres -d reservas
-reservas=# \password app_reservas
+psql -U postgres -d reserva_salas
+reserva_salas=# \password app_reservas
 ```
 
 ## Como rodar a aplicação
@@ -48,12 +48,11 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
 
-set PGPASSWORD=<senha definida acima>      # PowerShell: $env:PGPASSWORD="..."
 python reservas.py
 ```
 
 Variáveis opcionais: `PGHOST` (padrão `localhost`), `PGPORT` (`5432`),
-`PGDATABASE` (`reservas`), `PGUSER` (`app_reservas`).
+`PGDATABASE` (`reserva_salas`), `PGUSER` (`app_reservas`). O programa pede a senha no terminal.
 
 Menu: **1** agenda da sala no dia · **2** criar reserva · **3** cancelar reserva ·
 **4** relatório de ocupação do mês · 5 listar salas · 6 reservas de um usuário.

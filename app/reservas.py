@@ -12,9 +12,10 @@ Ela se conecta como a role app_reservas, que só pode:
     atualizar_ocupacao_mensal).
 
 Conexão: variáveis de ambiente padrão do PostgreSQL (PGHOST, PGPORT,
-PGDATABASE, PGUSER, PGPASSWORD). Padrões: localhost / reservas / app_reservas.
+PGDATABASE, PGUSER, PGPASSWORD). Padrões: localhost / reserva_salas / app_reservas.
 """
 
+import getpass
 import os
 import sys
 
@@ -22,12 +23,15 @@ import psycopg2
 
 
 def conectar():
+    senha = os.getenv("PGPASSWORD")
+    if senha is None:
+        senha = getpass.getpass("Senha de app_reservas: ")
     conn = psycopg2.connect(
         host=os.getenv("PGHOST", "localhost"),
         port=os.getenv("PGPORT", "5432"),
-        dbname=os.getenv("PGDATABASE", "reservas"),
+        dbname=os.getenv("PGDATABASE", "reserva_salas"),
         user=os.getenv("PGUSER", "app_reservas"),
-        # A senha vem de PGPASSWORD ou do arquivo pgpass (nunca do código).
+        password=senha,
         options="-c TimeZone=America/Sao_Paulo",
     )
     conn.autocommit = True
