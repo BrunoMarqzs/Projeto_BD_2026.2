@@ -13,7 +13,7 @@ psql -U postgres -d reservas -f sql/00_instalar.sql   # 01 → 02 → 03 → 04 
 | `02_views.sql` | `v_agenda_dia`, `v_reservas_usuario`, `v_salas`, `v_usuarios`, `mv_ocupacao_mensal` |
 | `03_dados_ficticios.sql` | Carga de demonstração (≥ 10 mil reservas, `generate_series` + `random()`) |
 | `04_seguranca.sql` | Roles `app_reservas` e `reserva_executor` e permissões |
-| `05_consultas_analiticas.sql` | 5 consultas analíticas (rodar à parte) |
+| `05_consultas_analiticas.sql` | 5 consultas analíticas documentadas: JOIN, GROUP BY/HAVING, subconsulta, CTE e window functions (rodar à parte) |
 | `06_indices.sql` | Índices com `EXPLAIN ANALYZE` antes/depois |
 | `07_testes.sql` | Testes das regras e permissões (rodar à parte; desfaz tudo no final) |
 
